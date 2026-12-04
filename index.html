@@ -253,7 +253,14 @@
       .drill-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
       #promptCues { gap: 8px 18px; }
       .drill-conversation { width: min(190px, 100%); text-align: center; }
-      .drill-conversation small { display: block; color: var(--ink); font-weight: 700; }
+      .register-cue { display: inline-flex; gap: 6px; align-items: center; margin: 3px 0 0; padding: 3px 8px;
+        border-radius: 8px; background: #e3eee8; color: #254c44; font-size: 14px; font-weight: 700; }
+      .register-cue svg, .verb-icon { width: 25px; height: 25px; flex: none; vertical-align: middle; }
+      .verb-icon { color: #315e58; }
+      #verbPill, .lesson-phrase, #bubbleVerbLabel { display: inline-flex; align-items: center; gap: 6px; }
+      .lesson-phrase { white-space: normal; }
+      #bubbleRegister { margin-inline: 7px; }
+      #bubbleVerbLabel { min-height: 25px; }
       #drillReading { max-width: 100%; }
       #drillReading .bubble-timeline { min-width: 0; }
       @media (max-width: 520px) {
@@ -686,6 +693,38 @@
                 </template>
     <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
       <defs>
+        <symbol id="mark-etre" viewBox="0 0 24 24"><path d="M3 20h18 M12 18v-6 M8 16v-2a4 4 0 0 1 8 0v2 M15 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></symbol>
+        <symbol id="mark-avoir" viewBox="0 0 24 24"><path d="M2 16l4-2 5 2h4q2 0 2-2l5-2q1 2-1 4l-7 5-7-2-4 1 M8 5l5-2 5 2v6l-5 2-5-2z M8 5l5 2 5-2 M13 7v6"/></symbol>
+        <symbol id="mark-faire" viewBox="0 0 24 24"><path d="M4 20l9-10 M10 6l5-4 6 5-3 4-4-4 M3 20l2 2 10-12"/></symbol>
+        <symbol id="mark-dire" viewBox="0 0 24 24"><path d="M3 4h18v12H10l-5 5v-5H3z M7 8h10 M7 12h7"/></symbol>
+        <symbol id="mark-aller" viewBox="0 0 24 24"><path d="M3 19V6h7v4 M3 19h7v-4 M9 12h12m-5-5 5 5-5 5"/></symbol>
+        <symbol id="mark-venir" viewBox="0 0 24 24"><path d="M3 4h8v4 M3 4v16h8v-4 M21 12H7m5-5-5 5 5 5"/></symbol>
+        <symbol id="mark-voir" viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></symbol>
+        <symbol id="mark-savoir" viewBox="0 0 24 24"><path d="M2 5q6-2 10 2 4-4 10-2v14q-6-2-10 1-5-3-10-1z M12 7v13 M15 11l2 2 3-4"/></symbol>
+        <symbol id="mark-pouvoir" viewBox="0 0 24 24"><path d="M3 19V5h9 M3 19h9 M7 16V8l6-3v12l-6 3 M14 12h8m-3-3 3 3-3 3"/></symbol>
+        <symbol id="mark-vouloir" viewBox="0 0 24 24"><path d="M3 19l4-3 4-1 4-6q2-2 3 0l-3 5 4-2q3 1 0 4l-6 5-8 1 M6 3l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></symbol>
+        <symbol id="mark-devoir" viewBox="0 0 24 24"><path d="M5 5h3m8 0h3v16H5V5 M9 3h6v4H9z M8 14l3 3 5-7"/></symbol>
+        <symbol id="mark-prendre" viewBox="0 0 24 24"><path d="M3 16l4-2 4 2h4l5-4q3 1 1 4l-7 5-9-2 M12 2v10m-4-4 4 4 4-4"/></symbol>
+        <symbol id="mark-donner" viewBox="0 0 24 24"><path d="M2 17l5-3 6 2h3l4-3q3 1 0 4l-7 4-8-2 M4 7h16m-5-4 5 4-5 4"/></symbol>
+        <symbol id="mark-parler" viewBox="0 0 24 24"><path d="M2 3h13v9H8l-4 4v-4H2z M17 7h5v12h-3v3l-5-3h-5v-4"/></symbol>
+        <symbol id="mark-aimer" viewBox="0 0 24 24"><path d="M12 20 4 12C-2 4 8 0 12 7c4-7 14-3 8 5z M6 8q0-2 2-2"/></symbol>
+        <symbol id="mark-passer" viewBox="0 0 24 24"><path d="M5 3h14 M5 21h14 M7 3c0 5 1 6 5 9-4 3-5 4-5 9 M17 3c0 5-1 6-5 9 4 3 5 4 5 9 M9 18h6"/></symbol>
+        <symbol id="mark-mettre" viewBox="0 0 24 24"><path d="M4 15v6h16v-6 M9 3h6v6H9z M12 9v8m-4-4 4 4 4-4"/></symbol>
+        <symbol id="mark-demander" viewBox="0 0 24 24"><path d="M3 3h18v13H10l-5 5v-5H3z M9 8q0-4 5-2 3 2-1 4l-1 1 M12 13h.1"/></symbol>
+        <symbol id="mark-trouver" viewBox="0 0 24 24"><path d="M15 15l6 6 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0z M7 10l2 2 4-5"/></symbol>
+        <symbol id="mark-comprendre" viewBox="0 0 24 24"><path d="M8 17v-2c-7-6 1-15 7-10 4 3 2 7-1 10v2z M9 20h4 M9 10l2 2 4-5"/></symbol>
+        <symbol id="mark-casual" viewBox="0 0 24 24"><path d="M2 4h13v9H8l-4 4v-4H2z M17 8h5v10h-3v3l-5-3h-4v-3"/></symbol>
+        <symbol id="mark-group" viewBox="0 0 24 24"><path d="M12 7v5 M5 17v-5h14v5 M10 3h4v4h-4z M3 17h4v4H3z M17 17h4v4h-4z"/></symbol>
+        <symbol id="mark-author" viewBox="0 0 24 24"><path d="M4 3h10v4M4 3v18h15v-6M8 16l1-4 9-9 3 3-9 9z"/></symbol>
+        <symbol id="mark-unknown" viewBox="0 0 24 24"><path d="M4 21q0-7 8-7t8 7M8 6q0-5 5-4 6 2 1 6l-2 2m0 2h.1"/></symbol>
+        <g id="portrait-unknown"><rect x="2" y="3" width="44" height="46" rx="9" fill="#eee8db"/><use href="#mark-unknown" x="5" y="6" width="38" height="38" stroke="#5b5345" fill="none" stroke-width="1.8"/></g>
+        <symbol id="mark-team" viewBox="0 0 24 24"><path d="M2 21h20 M5 21V7l7-4 7 4v14 M9 9h1m4 0h1m-6 4h1m4 0h1 M11 21v-5h3v5"/></symbol>
+        <symbol id="mark-formal" viewBox="0 0 24 24"><path d="M3 5l5 3 4-3 4 3 5-3 M8 8l3 3-2 7 3 3 3-3-2-7 3-3 M11 11h2"/></symbol>
+        <symbol id="mark-project" viewBox="0 0 24 24"><path d="M4 6h6l2 3h9v12H4z M8 3h10v6 M8 15l2 2 5-5"/></symbol>
+        <g id="portrait-project"><rect x="1" y="4" width="46" height="44" rx="8" fill="#e6e6f0"/><use href="#mark-project" x="5" y="6" width="38" height="38" stroke="#574a68" fill="none" stroke-width="1.6"/></g>
+        <g id="portrait-team"><rect x="1" y="4" width="46" height="44" rx="8" fill="#d8e9e0"/><use href="#mark-team" x="5" y="6" width="38" height="38" stroke="#315e58" fill="none" stroke-width="1.6"/></g>
+        <g id="portrait-visitor" stroke="#34494a" stroke-width="2"><circle cx="24" cy="15" r="11" fill="#e0b69c"/><path d="M3 50q0-23 21-21t21 21z" fill="#727b94"/><path d="M12 12q4-16 20-7l4 8-12-4z" fill="#514750"/></g>
+        <g id="portrait-neighbour" stroke="#34494a" stroke-width="2"><circle cx="24" cy="15" r="11" fill="#c59578"/><path d="M3 50q0-23 21-21t21 21z" fill="#af784c"/><path d="M10 12q0-12 14-12t14 12z" fill="#465963"/></g>
         <!-- Portraits share the same 48 × 52 coordinate space inside and below the bubble. -->
         <g id="portrait-self" stroke="#34494a" stroke-width="1.8" stroke-linejoin="round">
           <circle cx="24" cy="15" r="11" fill="#f3efe5"/>
@@ -769,20 +808,21 @@
               <p class="label" data-i18n="triggerLabel">English trigger</p>
               <div class="drill-heading">
                 <p id="triggerText" class="trigger" lang="en">Loading...</p>
-                <span id="verbPill" class="pill" lang="fr"></span>
+                <span id="verbPill" class="pill" lang="fr-CA"></span>
               </div>
               <p id="sceneContext" class="scene-context" hidden></p>
               <div id="promptCues" class="target-pills drill-target-pills" aria-label="Target prompt" data-i18n-attr="aria-label:targetAria">
                 <div class="drill-conversation">
                   <div id="drillPeople"></div>
-                  <small id="drillRegister" hidden></small>
+                  <span id="drillRegister" class="register-cue" hidden></span>
                 </div>
                 <div id="drillReading" class="reading-cue" role="img"></div>
               </div>
               <details id="cueHelp" class="cue-help">
                 <summary data-i18n="readCues">Read the cues</summary>
                 <p id="cueLabels"></p>
-                <p data-i18n="whoGuide">The tail points to the speaker. The people inside the bubble do the action.</p>
+                <p id="referentGuide" hidden></p>
+                <p data-i18n="whoGuide">The tail points to the speaker. Inside the bubble, look for who or what the sentence is about.</p>
               </details>
             </div>
           </div>
@@ -905,6 +945,11 @@
         <div class="bubble-layout">
           <div class="bubble-stage">
             <div id="bubbleDrawing"></div>
+            <p id="bubbleRegister" class="register-cue" hidden></p>
+            <details id="voiceHelp" class="cue-help" hidden>
+              <summary data-i18n="voiceHelp">Why this pronoun?</summary>
+              <p id="voiceExplanation"></p>
+            </details>
             <fieldset class="bubble-stance"><legend data-i18n="speakerIntent">What is the speaker doing?</legend>
               <label><input type="radio" name="bubbleStance" value="describe" checked><span data-i18n="describe">Describing</span></label>
               <label><input type="radio" name="bubbleStance" value="suppose"><span data-i18n="suppose">Imagining a condition</span></label>
@@ -914,23 +959,14 @@
             <div id="bubbleTime" class="reading-cue" role="img"></div>
             <details id="bubbleFrench" open>
               <summary data-i18n="frenchSentence">French sentence</summary>
-              <p id="bubbleSentence" lang="fr" aria-live="polite"></p>
-              <small id="bubbleFormName" lang="fr"></small>
+              <p id="bubbleSentence" lang="fr-CA" aria-live="polite"></p>
+              <small id="bubbleFormName" lang="fr-CA"></small>
               <small id="selfAgreementNote" data-i18n="selfAgreementNote" hidden>With Me, the sentence can take either agreement form.</small>
             </details>
           </div>
           <div class="bubble-controls">
-            <label><span data-i18n="bubbleSubject">People in the bubble</span>
-              <select id="bubbleSubjects">
-                <option value="jules,lea">Jules + Léa</option><option value="jules,sami">Jules + Sami</option>
-                <option value="lea,zoe">Léa + Zoé</option><option value="jules">Jules</option><option value="lea">Léa</option>
-                <option value="sami">Sami</option><option value="zoe">Zoé</option>
-                <option value="self" data-self-subject>Me</option>
-                <option value="self,jules" data-self-subject>Me + Jules</option>
-                <option value="self,lea" data-self-subject>Me + Léa</option>
-                <option value="self,sami" data-self-subject>Me + Sami</option>
-                <option value="self,zoe" data-self-subject>Me + Zoé</option>
-              </select>
+            <label><span data-i18n="bubbleSubject">Who or what is in the bubble</span>
+              <select id="bubbleSubjects"></select>
             </label>
             <fieldset><legend data-i18n="conversation">Conversation</legend>
               <label id="includeSelfControl"><input type="checkbox" id="bubbleIncludeSelf"><span data-i18n="includeSelf">Include me in the conversation</span></label>
@@ -941,8 +977,17 @@
             <label id="addressKind" hidden><span data-i18n="addressOne">Addressing one person</span>
               <select id="bubbleFormal"><option value="0" data-i18n="familiar">Familiar</option><option value="1" data-i18n="formal">Formal</option></select>
             </label>
+            <label id="audienceControl" hidden><span data-i18n="audience">Speaking to</span>
+              <select id="bubbleAudience">
+                <option value="outside" data-i18n="outsideGroup">Someone outside the group</option>
+                <option value="inside" data-i18n="insideGroup">The others in the group</option>
+              </select>
+            </label>
+            <label id="voiceControl" hidden><span data-i18n="voiceLabel">How the speaker refers to the subject</span>
+              <select id="bubbleVoice"></select>
+            </label>
             <div class="bubble-wording">
-              <label><span data-i18n="bubbleVerbLabel">Verb</span><select id="bubbleVerb" lang="fr"></select></label>
+              <label><span id="bubbleVerbLabel"><span data-i18n="bubbleVerbLabel">Verb</span></span><select id="bubbleVerb" lang="fr-CA"></select></label>
               <label><span data-i18n="bubblePhraseLabel">English cue</span><select id="bubblePhrase" lang="en"></select></label>
             </div>
 
@@ -961,7 +1006,7 @@
           <div id="lessonChoices" role="group" aria-labelledby="lessonQuestion"></div>
           <form id="lessonForm" hidden>
             <label><span data-i18n="answerAria">French answer</span>
-              <input id="lessonInput" lang="fr" type="text" autocomplete="off" spellcheck="false" required>
+              <input id="lessonInput" lang="fr-CA" type="text" autocomplete="off" spellcheck="false" required>
             </label>
             <button class="primary" type="submit" data-i18n="checkButton">Check</button>
           </form>
@@ -1379,37 +1424,37 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I am here.",
-                                        "englishCue": "Here",
+                                        "englishCue": "Be here",
                                         "completion": "ici.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am at home.",
-                                        "englishCue": "At home",
+                                        "englishCue": "Be at home",
                                         "completion": "à la maison.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am in a meeting.",
-                                        "englishCue": "In a meeting",
+                                        "englishCue": "Be in a meeting",
                                         "completion": "en réunion.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am late.",
-                                        "englishCue": "Late",
+                                        "englishCue": "Be late",
                                         "completion": "en retard.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am with my team.",
-                                        "englishCue": "With my team",
+                                        "englishCue": "Be with my team",
                                         "completion": "avec mon équipe.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am tired.",
-                                        "englishCue": "Tired",
+                                        "englishCue": "Be tired",
                                         "completionByAgreement": {
                                                 "masculine-singular": "fatigué.",
                                                 "feminine-singular": "fatiguée.",
@@ -1421,7 +1466,7 @@
                                 },
                                 {
                                         "englishTrigger": "I am ready.",
-                                        "englishCue": "Ready",
+                                        "englishCue": "Be ready",
                                         "completionByAgreement": {
                                                 "masculine-singular": "prêt.",
                                                 "feminine-singular": "prête.",
@@ -1433,7 +1478,7 @@
                                 },
                                 {
                                         "englishTrigger": "I am busy.",
-                                        "englishCue": "Busy",
+                                        "englishCue": "Be busy",
                                         "completionByAgreement": {
                                                 "masculine-singular": "occupé.",
                                                 "feminine-singular": "occupée.",
@@ -1445,7 +1490,7 @@
                                 },
                                 {
                                         "englishTrigger": "I am happy.",
-                                        "englishCue": "Happy",
+                                        "englishCue": "Be happy",
                                         "completionByAgreement": {
                                                 "masculine-singular": "content.",
                                                 "feminine-singular": "contente.",
@@ -1457,7 +1502,7 @@
                                 },
                                 {
                                         "englishTrigger": "I am surprised.",
-                                        "englishCue": "Surprised",
+                                        "englishCue": "Be surprised",
                                         "completionByAgreement": {
                                                 "masculine-singular": "surpris.",
                                                 "feminine-singular": "surprise.",
@@ -1723,31 +1768,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I have a question.",
-                                        "englishCue": "A question",
+                                        "englishCue": "Have a question",
                                         "completion": "une question.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I have time.",
-                                        "englishCue": "Time",
+                                        "englishCue": "Have time",
                                         "completion": "du temps.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I need help.",
-                                        "englishCue": "Needing help",
+                                        "englishCue": "Need help",
                                         "completion": "besoin d'aide.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am cold.",
-                                        "englishCue": "Feeling cold",
+                                        "englishCue": "Be cold",
                                         "completion": "froid.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I have an appointment.",
-                                        "englishCue": "An appointment",
+                                        "englishCue": "Have an appointment",
                                         "completion": "rendez-vous.",
                                         "requiresAgreement": false
                                 }
@@ -2007,31 +2052,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I am doing my homework.",
-                                        "englishCue": "Doing my homework",
+                                        "englishCue": "Do my homework",
                                         "completion": "mes devoirs.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am making a report.",
-                                        "englishCue": "Making a report",
+                                        "englishCue": "Make a report",
                                         "completion": "un rapport.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am cooking.",
-                                        "englishCue": "Cooking",
+                                        "englishCue": "Cook",
                                         "completion": "la cuisine.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am taking a break.",
-                                        "englishCue": "Taking a break",
+                                        "englishCue": "Take a break",
                                         "completion": "une pause.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am paying attention.",
-                                        "englishCue": "Paying attention",
+                                        "englishCue": "Pay attention",
                                         "completion": "attention.",
                                         "requiresAgreement": false
                                 }
@@ -2291,31 +2336,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I am telling the truth.",
-                                        "englishCue": "Telling the truth",
+                                        "englishCue": "Tell the truth",
                                         "completion": "la vérité.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am saying hello.",
-                                        "englishCue": "Saying hello",
+                                        "englishCue": "Say hello",
                                         "completion": "bonjour.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am saying the same thing.",
-                                        "englishCue": "Saying the same thing",
+                                        "englishCue": "Say the same thing",
                                         "completion": "la même chose.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am saying yes.",
-                                        "englishCue": "Saying yes",
+                                        "englishCue": "Say yes",
                                         "completion": "oui.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am saying a few words.",
-                                        "englishCue": "Saying a few words",
+                                        "englishCue": "Say a few words",
                                         "completion": "quelques mots.",
                                         "requiresAgreement": false
                                 }
@@ -2575,31 +2620,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I am going to the store.",
-                                        "englishCue": "To the store",
+                                        "englishCue": "Go to the store",
                                         "completion": "au magasin.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am going to the office.",
-                                        "englishCue": "To the office",
+                                        "englishCue": "Go to the office",
                                         "completion": "au bureau.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am going to the meeting.",
-                                        "englishCue": "To the meeting",
+                                        "englishCue": "Go to the meeting",
                                         "completion": "à la réunion.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am going to the doctor.",
-                                        "englishCue": "To the doctor",
+                                        "englishCue": "Go to the doctor",
                                         "completion": "chez le médecin.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am going to the park.",
-                                        "englishCue": "To the park",
+                                        "englishCue": "Go to the park",
                                         "completion": "au parc.",
                                         "requiresAgreement": false
                                 }
@@ -2859,31 +2904,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I see the film.",
-                                        "englishCue": "The film",
+                                        "englishCue": "See the film",
                                         "completion": "le film.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I see the problem.",
-                                        "englishCue": "The problem",
+                                        "englishCue": "See the problem",
                                         "completion": "le problème.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I see my friends.",
-                                        "englishCue": "My friends",
+                                        "englishCue": "See my friends",
                                         "completion": "mes amis.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I see the difference.",
-                                        "englishCue": "The difference",
+                                        "englishCue": "See the difference",
                                         "completion": "la différence.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I see the doctor.",
-                                        "englishCue": "The doctor",
+                                        "englishCue": "See the doctor",
                                         "completion": "le médecin.",
                                         "requiresAgreement": false
                                 }
@@ -3143,31 +3188,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I know the answer.",
-                                        "englishCue": "The answer",
+                                        "englishCue": "Know the answer",
                                         "completion": "la réponse.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I know the rule.",
-                                        "englishCue": "The rule",
+                                        "englishCue": "Know the rule",
                                         "completion": "la règle.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I know what to do.",
-                                        "englishCue": "What to do",
+                                        "englishCue": "Know what to do",
                                         "completion": "quoi faire.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I know where to go.",
-                                        "englishCue": "Where to go",
+                                        "englishCue": "Know where to go",
                                         "completion": "où aller.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I know how to answer.",
-                                        "englishCue": "How to answer",
+                                        "englishCue": "Know how to answer",
                                         "completion": "comment répondre.",
                                         "requiresAgreement": false
                                 }
@@ -3427,31 +3472,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I can leave now.",
-                                        "englishCue": "Leave now",
+                                        "englishCue": "Be able to leave now",
                                         "completion": "partir maintenant.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I can help tomorrow.",
-                                        "englishCue": "Help tomorrow",
+                                        "englishCue": "Be able to help tomorrow",
                                         "completion": "aider demain.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I can come tonight.",
-                                        "englishCue": "Come tonight",
+                                        "englishCue": "Be able to come tonight",
                                         "completion": "venir ce soir.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I can finish the work.",
-                                        "englishCue": "Finish the work",
+                                        "englishCue": "Be able to finish the work",
                                         "completion": "finir le travail.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I can answer.",
-                                        "englishCue": "Answer",
+                                        "englishCue": "Be able to answer",
                                         "completion": "répondre.",
                                         "requiresAgreement": false
                                 }
@@ -3711,31 +3756,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I want to help.",
-                                        "englishCue": "Help",
+                                        "englishCue": "Want to help",
                                         "completion": "aider.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I want a coffee.",
-                                        "englishCue": "A coffee",
+                                        "englishCue": "Want a coffee",
                                         "completion": "un café.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I want to leave early.",
-                                        "englishCue": "Leave early",
+                                        "englishCue": "Want to leave early",
                                         "completion": "partir tôt.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I want to learn French.",
-                                        "englishCue": "Learn French",
+                                        "englishCue": "Want to learn French",
                                         "completion": "apprendre le français.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I want more time.",
-                                        "englishCue": "More time",
+                                        "englishCue": "Want more time",
                                         "completion": "plus de temps.",
                                         "requiresAgreement": false
                                 }
@@ -3995,31 +4040,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I am coming to the meeting.",
-                                        "englishCue": "To the meeting",
+                                        "englishCue": "Come to the meeting",
                                         "completion": "à la réunion.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am coming from the office.",
-                                        "englishCue": "From the office",
+                                        "englishCue": "Come from the office",
                                         "completion": "du bureau.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am coming to your place.",
-                                        "englishCue": "To your place",
+                                        "englishCue": "Come to your place",
                                         "completion": "chez toi.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am coming to class.",
-                                        "englishCue": "To class",
+                                        "englishCue": "Come to class",
                                         "completion": "au cours.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am coming with you.",
-                                        "englishCue": "With you",
+                                        "englishCue": "Come with you",
                                         "completion": "avec toi.",
                                         "requiresAgreement": false
                                 }
@@ -4279,31 +4324,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I have to leave early.",
-                                        "englishCue": "Leave early",
+                                        "englishCue": "Have to leave early",
                                         "completion": "partir tôt.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I have to finish the report.",
-                                        "englishCue": "Finish the report",
+                                        "englishCue": "Have to finish the report",
                                         "completion": "finir le rapport.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I have to call tomorrow.",
-                                        "englishCue": "Call tomorrow",
+                                        "englishCue": "Have to call tomorrow",
                                         "completion": "appeler demain.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I have to stay here.",
-                                        "englishCue": "Stay here",
+                                        "englishCue": "Have to stay here",
                                         "completion": "rester ici.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I have to answer today.",
-                                        "englishCue": "Answer today",
+                                        "englishCue": "Have to answer today",
                                         "completion": "répondre aujourd'hui.",
                                         "requiresAgreement": false
                                 }
@@ -4563,31 +4608,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I am taking the train.",
-                                        "englishCue": "Taking the train",
+                                        "englishCue": "Take the train",
                                         "completion": "le train.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am having a coffee.",
-                                        "englishCue": "Having a coffee",
+                                        "englishCue": "Have a coffee",
                                         "completion": "un café.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am taking notes.",
-                                        "englishCue": "Taking notes",
+                                        "englishCue": "Take notes",
                                         "completion": "des notes.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am making a decision.",
-                                        "englishCue": "Making a decision",
+                                        "englishCue": "Make a decision",
                                         "completion": "une décision.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am making an appointment.",
-                                        "englishCue": "Making an appointment",
+                                        "englishCue": "Make an appointment",
                                         "completion": "rendez-vous.",
                                         "requiresAgreement": false
                                 }
@@ -4847,31 +4892,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I am giving some advice.",
-                                        "englishCue": "Giving some advice",
+                                        "englishCue": "Give some advice",
                                         "completion": "un conseil.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am giving an answer.",
-                                        "englishCue": "Giving an answer",
+                                        "englishCue": "Give an answer",
                                         "completion": "une réponse.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am giving my address.",
-                                        "englishCue": "Giving my address",
+                                        "englishCue": "Give my address",
                                         "completion": "mon adresse.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am giving an example.",
-                                        "englishCue": "Giving an example",
+                                        "englishCue": "Give an example",
                                         "completion": "un exemple.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am lending a hand.",
-                                        "englishCue": "Lending a hand",
+                                        "englishCue": "Lend a hand",
                                         "completion": "un coup de main.",
                                         "requiresAgreement": false
                                 }
@@ -5131,31 +5176,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I speak French.",
-                                        "englishCue": "French",
+                                        "englishCue": "Speak French",
                                         "completion": "français.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am speaking to my colleague.",
-                                        "englishCue": "Speaking to my colleague",
+                                        "englishCue": "Speak to my colleague",
                                         "completion": "à mon collègue.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am talking about the project.",
-                                        "englishCue": "Talking about the project",
+                                        "englishCue": "Talk about the project",
                                         "completion": "du projet.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am speaking slowly.",
-                                        "englishCue": "Speaking slowly",
+                                        "englishCue": "Speak slowly",
                                         "completion": "lentement.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am speaking with the teacher.",
-                                        "englishCue": "Speaking with the teacher",
+                                        "englishCue": "Speak with the teacher",
                                         "completion": "avec le professeur.",
                                         "requiresAgreement": false
                                 }
@@ -5415,31 +5460,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I like this book.",
-                                        "englishCue": "This book",
+                                        "englishCue": "Like this book",
                                         "completion": "ce livre.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I like music.",
-                                        "englishCue": "Music",
+                                        "englishCue": "Like music",
                                         "completion": "la musique.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I like learning.",
-                                        "englishCue": "Learning",
+                                        "englishCue": "Like learning",
                                         "completion": "apprendre.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I like this idea.",
-                                        "englishCue": "This idea",
+                                        "englishCue": "Like this idea",
                                         "completion": "cette idée.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I like working here.",
-                                        "englishCue": "Working here",
+                                        "englishCue": "Like working here",
                                         "completion": "travailler ici.",
                                         "requiresAgreement": false
                                 }
@@ -5699,31 +5744,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I am spending time at the library.",
-                                        "englishCue": "Spending time at the library",
+                                        "englishCue": "Spend time at the library",
                                         "completion": "du temps à la bibliothèque.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am spending the day at the office.",
-                                        "englishCue": "Spending the day at the office",
+                                        "englishCue": "Spend the day at the office",
                                         "completion": "la journée au bureau.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am spending the evening with friends.",
-                                        "englishCue": "Spending the evening with friends",
+                                        "englishCue": "Spend the evening with friends",
                                         "completion": "la soirée avec des amis.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am spending an hour in a meeting.",
-                                        "englishCue": "Spending an hour in a meeting",
+                                        "englishCue": "Spend an hour in a meeting",
                                         "completion": "une heure en réunion.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am spending my vacation in Montreal.",
-                                        "englishCue": "Spending my vacation in Montreal",
+                                        "englishCue": "Spend my vacation in Montreal",
                                         "completion": "mes vacances à Montréal.",
                                         "requiresAgreement": false
                                 }
@@ -5983,31 +6028,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I am putting the key on the table.",
-                                        "englishCue": "Putting the key on the table",
+                                        "englishCue": "Put the key on the table",
                                         "completion": "la clé sur la table.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am putting on my coat.",
-                                        "englishCue": "Putting on my coat",
+                                        "englishCue": "Put on my coat",
                                         "completion": "mon manteau.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am putting the file here.",
-                                        "englishCue": "Putting the file here",
+                                        "englishCue": "Put the file here",
                                         "completion": "le dossier ici.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am setting the table.",
-                                        "englishCue": "Setting the table",
+                                        "englishCue": "Set the table",
                                         "completion": "la table.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am putting my notes in order.",
-                                        "englishCue": "Putting my notes in order",
+                                        "englishCue": "Put my notes in order",
                                         "completion": "de l'ordre dans mes notes.",
                                         "requiresAgreement": false
                                 }
@@ -6267,31 +6312,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I am asking for help.",
-                                        "englishCue": "Asking for help",
+                                        "englishCue": "Ask for help",
                                         "completion": "de l'aide.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am asking for an answer.",
-                                        "englishCue": "Asking for an answer",
+                                        "englishCue": "Ask for an answer",
                                         "completion": "une réponse.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am asking for advice.",
-                                        "englishCue": "Asking for advice",
+                                        "englishCue": "Ask for advice",
                                         "completion": "un conseil.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am asking for permission.",
-                                        "englishCue": "Asking for permission",
+                                        "englishCue": "Ask for permission",
                                         "completion": "la permission.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am asking for more time.",
-                                        "englishCue": "Asking for more time",
+                                        "englishCue": "Ask for more time",
                                         "completion": "plus de temps.",
                                         "requiresAgreement": false
                                 }
@@ -6551,31 +6596,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I am finding the solution.",
-                                        "englishCue": "Finding the solution",
+                                        "englishCue": "Find the solution",
                                         "completion": "la solution.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am finding the document.",
-                                        "englishCue": "Finding the document",
+                                        "englishCue": "Find the document",
                                         "completion": "le document.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am finding the right word.",
-                                        "englishCue": "Finding the right word",
+                                        "englishCue": "Find the right word",
                                         "completion": "le bon mot.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am finding a place.",
-                                        "englishCue": "Finding a place",
+                                        "englishCue": "Find a place",
                                         "completion": "une place.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I am finding the answer.",
-                                        "englishCue": "Finding the answer",
+                                        "englishCue": "Find the answer",
                                         "completion": "la réponse.",
                                         "requiresAgreement": false
                                 }
@@ -6835,31 +6880,31 @@
                         "sentences": [
                                 {
                                         "englishTrigger": "I understand the question.",
-                                        "englishCue": "The question",
+                                        "englishCue": "Understand the question",
                                         "completion": "la question.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I understand the rule.",
-                                        "englishCue": "The rule",
+                                        "englishCue": "Understand the rule",
                                         "completion": "la règle.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I understand the problem.",
-                                        "englishCue": "The problem",
+                                        "englishCue": "Understand the problem",
                                         "completion": "le problème.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I understand the difference.",
-                                        "englishCue": "The difference",
+                                        "englishCue": "Understand the difference",
                                         "completion": "la différence.",
                                         "requiresAgreement": false
                                 },
                                 {
                                         "englishTrigger": "I understand this sentence.",
-                                        "englishCue": "This sentence",
+                                        "englishCue": "Understand this sentence",
                                         "completion": "cette phrase.",
                                         "requiresAgreement": false
                                 }
@@ -7294,7 +7339,7 @@
           bubbleTab: "Speech bubbles",
           bubbleTitle: "Who’s talking about whom?",
           meetCast: "Meet the cast",
-          bubbleSubject: "People in the bubble",
+          bubbleSubject: "Who or what is in the bubble",
           selfLabel: "Me",
           includeSelf: "Include me in the conversation",
           selfSpeaks: "I talk to {listeners}",
@@ -7312,6 +7357,41 @@
           familiar: "Familiar · tu",
           formal: "Formal · vous",
           formalAddress: "Formal address",
+          voiceLabel: "How the speaker refers to the subject",
+          audience: "Speaking to",
+          outsideGroup: "Someone outside the group",
+          insideGroup: "The others in the group",
+          otherVoice: "On and nous both work for this group.",
+          noSceneText: "Try another person, verb or tense. For singular feminine on, try être + “Be ready” in the present, or donner + “Give an example” in the simple future.",
+          noSceneTitle: "No matching scene",
+          voiceHelp: "Why this pronoun?",
+          teamNousGuide: "An organization speaks in a collective voice in a prepared statement. The same people might use on in conversation.",
+          teamNous: "Team statement · nous",
+          literaryOnGuide: "On refers to the pictured group here. The literary subjunctive belongs to a written register. In conversation you would normally hear a different subjunctive form.",
+          literaryOn: "Literary form · on",
+          unknownName: "an unspecified person or people",
+          genericGuide: "This describes a general custom or experience. On takes a singular verb. With no specific gender or number, use the masculine singular for an adjective or agreeing participle.",
+          generic: "People in general · on",
+          unknownGuide: "The speaker leaves the person doing the action unidentified. Nous would identify a group that includes the speaker.",
+          unknown: "Someone unspecified · on",
+          authorGuide: "A sole author introduces an example in a text. On can stand for the writer here (on de modestie). Je names the writer directly.",
+          author: "Single author · on",
+          checkIn: "Checking in · on",
+          checkInGuide: "Someone asks a familiar listener how they feel. Here on means “you.” An adjective agrees with the person being addressed.",
+          directVoice: "Je · speaking directly",
+          group: "Careful style · nous",
+          casual: "Everyday we · on",
+          team: "Team conversation · on",
+          project: "Le projet · it",
+          projectName: "the project (le projet)",
+          teamName: "the organization",
+          visitor: "a visitor",
+          neighbour: "a neighbour",
+          casualGuide: "In everyday Québec conversation, on usually introduces a shared “we.” Compare « On part » and « Nous, on part ». After a preposition you still say « avec nous ».",
+          groupGuide: "Nous is a natural subject in a report or a prepared statement. Both forms can describe the same group. Compare « Nous sommes prêtes » and « On est prêtes ».",
+          teamGuide: "The speaker is talking as a member of the team. The team could also use nous, especially in a written statement.",
+          formalGuide: "One listener, addressed with vous as a mark of respect. The adjective or agreeing participle refers to that one person.",
+          projectGuide: "The folder stands for le projet. French uses il to refer back to this masculine noun.",
           viewpoint: "Viewpoint",
           speakerIntent: "What is the speaker doing?",
           describe: "Describing",
@@ -7367,7 +7447,7 @@
           thenLabel: "then",
           nowLabel: "now",
           readCues: "Read the cues",
-          whoGuide: "The tail points to the speaker. The people inside the bubble do the action.",
+          whoGuide: "The tail points to the speaker. Inside the bubble, look for who or what the sentence is about.",
           pastBackground: "What was happening then?",
           pastEvent: "What happened?",
           tripBackground: "Yesterday, the phone rang on the way.",
@@ -7463,7 +7543,7 @@
           bubbleTab: "Bulles de dialogue",
           bubbleTitle: "Qui parle de qui ?",
           meetCast: "Les personnages",
-          bubbleSubject: "Personnes dans la bulle",
+          bubbleSubject: "Qui ou quoi dans la bulle",
           selfLabel: "Moi",
           includeSelf: "Participer à la conversation",
           selfSpeaks: "Je parle à {listeners}",
@@ -7481,6 +7561,41 @@
           familiar: "Tutoiement",
           formal: "Vouvoiement",
           formalAddress: "Vouvoiement",
+          voiceLabel: "Comment désigner le sujet",
+          audience: "À qui s’adresse-t-on ?",
+          outsideGroup: "À quelqu’un en dehors du groupe",
+          insideGroup: "Aux autres membres du groupe",
+          otherVoice: "« On » et « nous » conviennent pour ce groupe.",
+          noSceneText: "Essayez une autre personne, un autre verbe ou un autre temps. Pour « on » au féminin singulier, essayez « être prête » au présent ou « donner un exemple » au futur simple.",
+          noSceneTitle: "Aucune scène correspondante",
+          voiceHelp: "Pourquoi ce pronom ?",
+          teamNousGuide: "Dans une déclaration préparée, une personne parle au nom de son organisme. Les mêmes personnes pourraient employer « on » dans une conversation.",
+          teamNous: "Déclaration de l’équipe · nous",
+          literaryOnGuide: "« On » désigne ici le groupe dans la bulle. Ce subjonctif littéraire relève de l’écrit. Dans la conversation, on emploierait normalement une autre forme du subjonctif.",
+          literaryOn: "Forme littéraire · on",
+          unknownName: "une ou plusieurs personnes indéterminées",
+          genericGuide: "Il s’agit d’une habitude ou d’une expérience générale. Le verbe reste au singulier. En l’absence de genre et de nombre déterminés, l’adjectif ou le participe qui s’accorde reste au masculin singulier.",
+          generic: "Les gens en général · on",
+          unknownGuide: "La personne qui parle laisse l’identité de la personne qui fait l’action indéterminée. « Nous » désignerait un groupe dont fait partie la personne qui parle.",
+          unknown: "Quelqu’un · on",
+          authorGuide: "Une personne qui écrit seule présente un exemple dans son texte. Elle peut se désigner par le « on » de modestie ou écrire directement « je ».",
+          author: "Auteur ou autrice · on",
+          checkIn: "Prendre des nouvelles · on",
+          checkInGuide: "On demande à une personne qu’on connaît comment elle se sent. Ici, « on » désigne la personne à qui l’on parle. L’adjectif s’accorde avec elle.",
+          directVoice: "Je · parler de soi",
+          group: "Style soigné · nous",
+          casual: "Nous à l’oral · on",
+          team: "Équipe à l’oral · on",
+          project: "Le projet · il",
+          projectName: "le projet",
+          teamName: "l’organisme",
+          visitor: "une personne en visite",
+          neighbour: "une personne du voisinage",
+          casualGuide: "Dans la conversation courante au Québec, « on » est habituel pour parler de son groupe. Comparez « On part » et « Nous, on part ». Après une préposition, on garde « nous », comme dans « avec nous ».",
+          groupGuide: "Le sujet « nous » est naturel dans un rapport ou une déclaration préparée. Les deux formes peuvent désigner le même groupe. Comparez « Nous sommes prêtes » et « On est prêtes ».",
+          teamGuide: "La personne parle au nom de son équipe. L’équipe pourrait aussi employer « nous », surtout dans une déclaration écrite.",
+          formalGuide: "On vouvoie une seule personne. L’adjectif ou le participe qui s’accorde renvoie à cette personne.",
+          projectGuide: "Le dossier représente le projet. Le pronom « il » reprend ce nom masculin.",
           viewpoint: "Point de vue",
           speakerIntent: "Que fait la personne qui parle ?",
           describe: "Décrire",
@@ -7525,7 +7640,7 @@
           otherTrip: "Hier, Zoé vous a téléphoné pendant que Jules se rendait au bureau. Elle voulait savoir où il allait.",
           tripInside: "Hier, le téléphone a sonné à mi-chemin du bureau. Quelle était la destination de Jules et Léa à ce moment-là ?",
           tripWhole: "Hier soir, vous avez rempli le carnet de route de Jules et Léa. Racontez leur trajet au bureau.",
-          cookWhole: "La cuisine est rangée et le dîner est servi. En repensant à la soirée, racontez ce que Jules et Léa ont fait dans la cuisine.",
+          cookWhole: "La cuisine est rangée et le souper est servi. En repensant à la soirée, racontez ce que Jules et Léa ont fait dans la cuisine.",
           cookInside: "Le dîner était encore sur le feu quand on a sonné à la porte. Que faisaient Jules et Léa à ce moment-là ?",
           firstPersonWriting: "Dites à Zoé où vous alliez.",
           thirdPersonWriting: "Dites à Zoé où allait Jules.",
@@ -7536,7 +7651,7 @@
           thenLabel: "alors",
           nowLabel: "maintenant",
           readCues: "Lire les indices",
-          whoGuide: "La pointe de la bulle indique qui parle. Les personnes dans la bulle font l’action.",
+          whoGuide: "La pointe de la bulle indique qui parle. Dans la bulle, repérez de qui ou de quoi il est question.",
           pastBackground: "Que se passait-il à ce moment-là ?",
           pastEvent: "Que s’est-il passé ?",
           tripBackground: "Hier, le téléphone a sonné en chemin.",
@@ -7657,6 +7772,9 @@
               for (const id of stored.stats.missed) promptState[id] = true;
             }
             state.stats = { ...state.stats, ...stored.stats, promptState };
+            // Older drill resets could leave pair counters missing or saved as null.
+            state.stats.pairCorrect ??= 0;
+            state.stats.pairTotal ??= 0;
             delete state.stats.missed;
           }
           if (stored.filters) {
@@ -7716,7 +7834,7 @@
       }
 
       function applyTranslations() {
-        document.documentElement.lang = state.filters.uiLanguage === "fr" ? "fr" : "en";
+        document.documentElement.lang = state.filters.uiLanguage === "fr" ? "fr-CA" : "en";
         for (const element of document.querySelectorAll("[data-i18n]")) {
           element.textContent = t(element.dataset.i18n);
         }
@@ -7764,7 +7882,7 @@
       }
 
       function personLabel(person) {
-        if (!state.filters.agreement) return person.label;
+        if (!state.filters.agreement) return sentenceCase(person.subject);
         const labels = {
           "je": { fr: "Je (masculin/par défaut)" },
           "je-feminine": { fr: "Je (féminin)" },
@@ -7804,14 +7922,15 @@
         els.promptCues.hidden = false;
         els.cueHelp.hidden = false;
         els.triggerText.textContent = sentence.englishCue || sentence.englishTrigger;
-        els.verbPill.textContent = verb.infinitive;
+        els.verbPill.replaceChildren(icon(verb.slug), verb.infinitive);
 
         els.verbPill.hidden = false;
-        const { subjects, relation } = drillConversation(person);
-        els.drillPeople.replaceChildren(conversationPicture(subjects, conversationRoles(subjects, relation, true)));
-        const formal = person.subject === "vous" && person.agreementNumber === "singular";
-        els.drillRegister.textContent = formal ? t("formalAddress") : person.subject === "on" ? "on" : "";
-        els.drillRegister.hidden = !els.drillRegister.textContent;
+        const { subjects, relation, register } = prompt.scene;
+        els.drillPeople.replaceChildren(conversationPicture(subjects, conversationRoles(subjects, relation, true, prompt.scene.inclusive)));
+        renderRegister(els.drillRegister, register);
+        const guide = document.querySelector("#referentGuide");
+        guide.hidden = !register;
+        guide.textContent = register ? t(register + "Guide") : "";
 
         const reading = bubbleReadings[tense.slug];
         drawReadingCue(els.drillReading, reading);
@@ -8153,6 +8272,7 @@
             for (const tense of activeTenses()) {
               for (const [personIndex, person] of DRILL_DATA.persons.entries()) {
                 if (!personAllowed(person)) continue;
+                if (person.slug === "on-feminine" && !authorFits(verb, tense, sentence) && !checkInFits(verb, tense, sentence)) continue;
                 prompts.push(buildPrompt(verb, tense, person, personIndex, sentence, sentenceIndex));
               }
             }
@@ -8309,7 +8429,8 @@
             const th = document.createElement("th");
             const td = document.createElement("td");
             th.textContent = personLabel(person);
-            td.textContent = sentenceCase(forms[index] ?? "");
+            const formIndex = person.subject === prompt.person.subject ? prompt.personIndex : index;
+            td.textContent = sentenceCase(forms[formIndex] ?? "");
             row.append(th, td);
             els.patternTable.append(row);
           }
@@ -8376,7 +8497,8 @@
 
       function updateModeControls() {
         els.revealButton.hidden = state.filters.mode === "missed";
-        els.checkButton.disabled = state.filters.mode === "missed" && state.currentAnswered;
+        els.checkButton.disabled = state.currentAnswered;
+        els.revealButton.disabled = state.currentAnswered;
       }
 
       function renderPrompt() {
@@ -8384,24 +8506,28 @@
         if (!prompt) {
           state.current = null;
           state.currentAnswered = true;
-          els.triggerText.textContent = t("completeTitle");
+          const hasScenes = allPrompts().length > 0;
+          const title = t(hasScenes ? "completeTitle" : "noSceneTitle");
+          els.triggerText.textContent = title;
+          els.patternPanel.hidden = true;
           els.promptCues.hidden = true;
           els.verbPill.hidden = true;
           els.cueHelp.hidden = true;
           els.sceneContext.hidden = true;
           els.answerInput.value = "";
           els.answerInput.disabled = true;
-          els.checkButton.disabled = true;
-          setFeedback("correct", t("completeTitle"), t("completeText"));
+          updateModeControls();
+          setFeedback(hasScenes ? "correct" : "", title, t(hasScenes ? "completeText" : "noSceneText"));
           renderStats();
           saveState();
           return;
         }
+        updatePatternVisibility();
+        prepareDrillScene(prompt);
         state.current = prompt;
         state.currentAnswered = false;
         state.lastPromptId = prompt.id;
         els.answerInput.disabled = false;
-        els.checkButton.disabled = false;
         renderDrillCues(prompt);
         els.answerInput.value = "";
         setFeedback("", t("readyTitle"), t("readyText"));
@@ -8413,7 +8539,7 @@
       }
 
       function normalizeAnswer(text) {
-        let normalized = text
+        let normalized = text.normalize("NFC")
           .replace(/[\u2019\u2018`\u00b4]/g, "'")
           .replace(/[.!?]/g, "")
           .replace(/'/g, " ")
@@ -8440,24 +8566,28 @@
 
       function checkAnswer() {
         const answer = els.answerInput.value;
-        if (state.currentAnswered && state.filters.mode === "missed") return;
-        if (!state.current || !answer.trim()) return;
+        if (!state.current || state.currentAnswered || !answer.trim()) return;
 
+        // In “Nous autres, on part”, nous autres is emphatic; on is the verb’s subject.
+        const groupScene = ["casual", "group", "team", "literaryOn"].includes(state.current.scene.register);
+        const unframed = groupScene ? answer.trim().replace(/^nous(?:[ -]autres)?(?:\s*,\s*|\s+)(?=on\s)/iu, "") : answer;
+        const actual = normalizeAnswer(unframed);
+        const reading = bubbleReadings[state.current.tense.slug];
+        const matchesAnswer = expected =>
+          normalizeAnswer(expected) === actual ||
+          (reading.prefix && normalizeAnswer(inSentenceFrame(expected, reading)) === actual);
+        const picturedAnswer = state.current.expectedAnswers.find(matchesAnswer);
+        const alternate = state.current.otherVoiceAnswers?.find(matchesAnswer);
         state.currentAnswered = true;
         state.stats.total += 1;
-        const actual = normalizeAnswer(answer);
-        const reading = bubbleReadings[state.current.tense.slug];
-        const isCorrect = state.current.expectedAnswers.some(expected =>
-          normalizeAnswer(expected) === actual ||
-          (reading.prefix && normalizeAnswer(inSentenceFrame(expected, reading)) === actual)
-        );
-
-        if (isCorrect) {
+        if (picturedAnswer || alternate) {
           state.stats.correct += 1;
           state.stats.streak += 1;
           state.stats.bestStreak = Math.max(state.stats.bestStreak, state.stats.streak);
           setPromptDue(state.current.id, false);
-          setFeedback("correct", t("correctTitle"), state.current.expected);
+          const matched = picturedAnswer || alternate;
+          const explainGroup = alternate && groupScene;
+          setFeedback("correct", t("correctTitle"), explainGroup ? matched + " " + t("otherVoice") : matched);
         } else {
           state.stats.streak = 0;
           setPromptDue(state.current.id, true);
@@ -8470,13 +8600,14 @@
       }
 
       function revealAnswer() {
-        if (!state.current || state.filters.mode === "missed") return;
+        if (!state.current || state.currentAnswered || state.filters.mode === "missed") return;
         state.currentAnswered = true;
         state.stats.total += 1;
         state.stats.streak = 0;
         setPromptDue(state.current.id, true);
         setFeedback("wrong", t("revealedTitle"), `${t("expectedPrefix")} ${state.current.expected}`);
         renderStats();
+        updateModeControls();
         saveState();
       }
 
@@ -8505,8 +8636,9 @@
           if (!state.currentAnswered) {
             setFeedback("", t("readyTitle"), t("readyText"));
           }
-        }
+        } else renderPrompt();
         if (round) renderLesson();
+        if (state.filters.activeView === "bubble") renderBubble();
         if (pairState.current) renderPairPrompt();
         renderPairStats();
         renderStats();
@@ -8628,7 +8760,8 @@
         }
         const phrase = document.createElement("span");
         phrase.className = "pill lesson-phrase";
-        phrase.textContent = prompt.verb.infinitive + " · " + prompt.sentence.englishCue;
+        phrase.lang = "en";
+        phrase.append(icon(prompt.verb.slug), prompt.verb.infinitive + " · " + prompt.sentence.englishCue);
         lesson.cues.append(phrase);
         if (writing || people) lesson.cues.append(viewpointCue(prompt.tense));
 
@@ -8681,40 +8814,192 @@
         zoe: { name: "Zoé", pronoun: "elle" }
       };
 
+      const people = ["self", ...Object.keys(cast)];
+      // Every nonempty subset, from a single speaker to the whole cast.
+      const groups = people.reduce((sets, id) =>
+        [...sets, ...sets.map(group => [...group, id])], [[]]
+      ).slice(1).sort((a, b) => a.length - b.length);
+
+      function icon(name) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("class", "verb-icon");
+        svg.setAttribute("aria-hidden", "true");
+        svg.innerHTML = `<use href="#mark-${name}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+        return svg;
+      }
+
+      function renderRegister(element, register) {
+        element.hidden = !register;
+        element.replaceChildren();
+        if (register) {
+          const mark = { checkIn: "demander", generic: "unknown", literaryOn: "group", teamNous: "team" }[register] || register;
+          element.append(icon(mark), t(register === "formal" ? "formalAddress" : register));
+          element.title = t(register + "Guide");
+        }
+      }
+
       function portrait(id, x, y, scale = 1) {
         return `<use href="#portrait-${id}" transform="translate(${x} ${y}) scale(${scale})"/>`;
       }
 
       function characterName(id) {
-        return id === "self" ? t("selfLabel") : cast[id].name;
+        const labels = { self: "selfLabel", project: "projectName", team: "teamName", unknown: "unknownName" };
+        return cast[id]?.name || t(labels[id] || id);
       }
 
-      function conversationPerson(plural, feminine, relation, formal) {
+      function conversationPerson(plural, feminine, relation, formal, voice) {
+        if (voice === "teamNous") return feminine ? "nous-feminine" : "nous";
+        if (["generic", "unknown"].includes(voice)) return "on";
+        if (["casual", "literaryOn", "author", "checkIn", "team"].includes(voice)) {
+          if (plural || voice === "team") return feminine ? "on-feminine-plural" : "on-plural";
+          return feminine ? "on-feminine" : "on";
+        }
         if (relation === "about") return plural ? (feminine ? "elles" : "ils") : (feminine ? "elle" : "il");
         if (relation === "to" && !plural && formal) return feminine ? "vous-feminine-singular" : "vous-masculine-singular";
         const subject = relation === "as" ? (plural ? "nous" : "je") : (plural ? "vous" : "tu");
         return feminine ? subject + "-feminine" : subject;
       }
 
-      function conversationRoles(subjects, relation, includeSelf) {
+      function conversationRoles(subjects, relation, includeSelf, inclusive = false) {
         const others = Object.keys(cast).filter(id => !subjects.includes(id));
         if (includeSelf && !subjects.includes("self")) others.unshift("self");
+        others.push("visitor", "neighbour");
         const speaker = relation === "as" ? subjects[0] : others[0];
-        const listeners = relation === "to" ? subjects : [relation === "as" ? others[0] : others[1]];
+        let listeners = [relation === "about" ? others[1] : others[0]];
+        if (relation === "to") listeners = subjects;
+        if (inclusive && relation === "as" && subjects.length > 1) listeners = subjects.slice(1);
         return { speaker, listeners };
       }
 
-      function drillConversation(person) {
-        const { subject, agreementGender, agreementNumber } = person;
-        const firstPerson = ["je", "nous", "on"].includes(subject);
-        const addressed = subject === "tu" || subject === "vous";
-        const relation = firstPerson ? "as" : addressed ? "to" : "about";
-        const feminine = agreementGender === "feminine";
-        // Use a named speaker when the drill asks for a specific agreement.
-        const lead = firstPerson && !state.filters.agreement ? "self" : feminine ? "lea" : "jules";
-        const subjects = [lead];
-        if (agreementNumber === "plural") subjects.push(feminine ? "zoe" : "lea");
-        return { subjects, relation };
+      function groupAgreements(subjects) {
+        if (subjects.some(id => cast[id]?.pronoun === "il" || id === "project")) return [false];
+        return subjects.includes("self") ? [false, true] : [true];
+      }
+
+      function projectFits(verb, sentence) {
+        return verb.slug === "etre" && (sentence.completion === "en retard." ||
+          sentence.completionByAgreement?.["masculine-singular"] === "prêt.");
+      }
+
+      // OQLF, « Accord de l’adjectif avec le pronom on »: an identified group,
+      // an unspecified referent and a sole author have different agreement targets.
+      function authorFits(verb, tense, sentence) {
+        return verb.slug === "donner" && sentence.completion === "un exemple." &&
+          ["present", "futur-simple"].includes(tense.slug);
+      }
+
+      function checkInFits(verb, tense, sentence) {
+        return verb.slug === "etre" && tense.slug === "present" &&
+          ["prêt.", "fatigué."].includes(sentence.completionByAgreement?.["masculine-singular"]);
+      }
+
+      function asQuestion(answer) {
+        return answer.replace(/\.$/, " ?");
+      }
+
+      function genericFits(verb, tense, sentence) {
+        if (tense.slug !== "present") return false;
+        return (verb.slug === "parler" && sentence.completion === "français.") ||
+          (verb.slug === "avoir" && sentence.completion === "froid.") ||
+          (verb.slug === "etre" && sentence.englishCue === "Be tired");
+      }
+
+      function teamFits(verb, sentence) {
+        return ["donner", "demander", "vouloir"].includes(verb.slug) &&
+          ["un conseil.", "une réponse.", "un exemple.", "de l'aide.", "aider."].includes(sentence.completion);
+      }
+
+      function pick(items) {
+        return items[Math.floor(Math.random() * items.length)];
+      }
+
+      // Pick a picture once per displayed prompt so changing the UI language keeps the scene.
+      function prepareDrillScene(prompt) {
+        const { person, verb, tense, sentence, sentenceIndex } = prompt;
+        const { subject } = person;
+        const first = ["je", "nous", "on"].includes(subject);
+        let relation = first ? "as" : ["tu", "vous"].includes(subject) ? "to" : "about";
+        let plural = person.agreementNumber === "plural";
+        let register = "";
+        if (subject === "on") {
+          // An unfiltered on normally supplies a shared “we”. Curated phrases also
+          // introduce indefinite reference. Explicit singular agreement keeps its referent.
+          const unknownFinder = verb.slug === "trouver" && tense.slug === "passe-compose" &&
+            sentence.completion === "la solution.";
+          if (!state.filters.agreement) plural = !genericFits(verb, tense, sentence) && !unknownFinder;
+          if (plural) {
+            register = bubbleReadings[tense.slug].literary ? "literaryOn" : "casual";
+            if (teamFits(verb, sentence) && register === "casual" && Math.random() < 0.5) register = "team";
+          } else if (authorFits(verb, tense, sentence)) register = "author";
+          else if (state.filters.agreement && checkInFits(verb, tense, sentence) &&
+            (person.agreementGender === "feminine" || !genericFits(verb, tense, sentence))) {
+            register = "checkIn";
+            relation = "to";
+          }
+          else {
+            register = genericFits(verb, tense, sentence) ? "generic" : "unknown";
+            relation = "about";
+          }
+        } else if (subject === "nous") register = "group";
+        else if (subject === "vous" && !plural) register = "formal";
+
+        const feminine = person.agreementGender === "feminine";
+        const flexible = !state.filters.agreement && ["je", "tu", "nous", "vous", "on"].includes(subject);
+        let subjects;
+        if (register === "unknown" || register === "generic") subjects = ["unknown"];
+        else if (subject === "il" && projectFits(verb, sentence) && Math.random() < 0.5) {
+          subjects = ["project"];
+          register = "project";
+        } else {
+          const choices = groups.filter(group => {
+            if ((group.length > 1) !== plural) return false;
+            if (group.includes("self") && (!first || !flexible)) return false;
+            return flexible || groupAgreements(group)[0] === feminine;
+          });
+          subjects = pick(choices);
+          if (register === "team") subjects = [subjects[0], "team"];
+        }
+        const isWe = ["casual", "group", "literaryOn"].includes(register);
+        // With “avec toi”, the addressee is the companion outside the depicted subject.
+        const inclusive = isWe && sentence.completion !== "avec toi." && Math.random() < 0.5;
+        prompt.scene = { subjects, relation, register, inclusive };
+        if (isWe || register === "team") {
+          const other = register === "group" ? "casual" : "group";
+          prompt.otherVoiceAnswers = groupAgreements(subjects).map(fem => {
+            const slug = conversationPerson(true, fem, "as", false, other);
+            const index = DRILL_DATA.persons.findIndex(item => item.slug === slug);
+            return answerFor(verb, tense, DRILL_DATA.persons[index], index, sentence);
+          });
+        }
+
+        // When the drawing identifies the group, match its agreement even with the extra
+        // agreement drills off. Keep the original prompt ID for existing progress.
+        if (register === "checkIn") {
+          const slug = conversationPerson(false, feminine, "to", false);
+          const index = DRILL_DATA.persons.findIndex(item => item.slug === slug);
+          prompt.expected = asQuestion(prompt.expected);
+          prompt.expectedAnswers = [prompt.expected];
+          prompt.otherVoiceAnswers = [asQuestion(answerFor(verb, tense, DRILL_DATA.persons[index], index, sentence))];
+        }
+        if (register === "author") {
+          // These examples use donner with no subject-agreeing adjective or participle.
+          prompt.otherVoiceAnswers = ["je", "nous"].map(slug => {
+            const index = DRILL_DATA.persons.findIndex(item => item.slug === slug);
+            return answerFor(verb, tense, DRILL_DATA.persons[index], index, sentence);
+          });
+        }
+        if (flexible) {
+          const variants = groupAgreements(subjects).map(fem => {
+            const slug = conversationPerson(plural, fem, relation, register === "formal", register);
+            const index = DRILL_DATA.persons.findIndex(item => item.slug === slug);
+            return buildPrompt(verb, tense, DRILL_DATA.persons[index], index, sentence, sentenceIndex);
+          });
+          prompt.person = variants[0].person;
+          prompt.personIndex = variants[0].personIndex;
+          prompt.expected = variants[0].expected;
+          prompt.expectedAnswers = unique(variants.map(variant => variant.expected));
+        }
       }
 
       // These scenes are told by the learner to Zoé; only the people in the bubble change.
@@ -8734,15 +9019,20 @@
           t("listens") + " · " + names(listeners)
         ].join(". "));
 
-        const faces = subjects.map((id, i) =>
-          portrait(id, 122 + (i - (subjects.length - 1) / 2) * 61, 14, 1.18)
-        ).join("");
+        function row(ids, center, bottom, width) {
+          const slot = Math.min(61, width / ids.length);
+          const scale = Math.min(1.18, (slot - 2) / 48);
+          return ids.map((id, i) => portrait(id,
+            center + (i - (ids.length - 1) / 2) * slot - 24 * scale, bottom - 52 * scale, scale
+          )).join("");
+        }
+        const faces = row(subjects, 150, 75, 236);
         picture.innerHTML = `<svg viewBox="0 0 300 178" aria-hidden="true">
           <path fill="#fff9e9" stroke="#34494a" stroke-width="2.5" stroke-linejoin="round"
             d="M42 5h216q16 0 16 16v46q0 16-16 16H99l-39 25 10-25H42q-16 0-16-16V21q0-16 16-16z"/>
           ${faces}
           ${portrait(speaker, 32, 109, 1.18)}
-          ${listeners.map((id, i) => portrait(id, 161 + i * 61, 109, 1.18)).join("")}
+          ${row(listeners, 205, 171, 180)}
         </svg>`;
         return picture;
       }
@@ -8752,6 +9042,7 @@
         const phrases = document.querySelector("#bubblePhrase");
         phrases.replaceChildren();
         for (const [i, sentence] of sentenceOptions(verb).entries()) {
+          if (document.querySelector("#bubbleSubjects").value === "project" && !projectFits(verb, sentence)) continue;
           addOption(phrases, String(i), sentence.englishCue || sentence.englishTrigger);
         }
       }
@@ -8770,8 +9061,8 @@
         "conditionnel-passe": { stance: "suppose", timing: "past", lens: "missedPossibility", shape: "whole", term: "conditionnel passé", prefix: "Si cela avait été possible, " },
         "subjonctif-present": { stance: "require", timing: "future", lens: "lookingAhead", term: "subjonctif présent", prefix: "Il faut " },
         "subjonctif-passe": { stance: "require", timing: "beforeFuture", lens: "byFuturePoint", shape: "whole", term: "subjonctif passé", prefix: "Il faudra " },
-        "subjonctif-imparfait": { stance: "require", timing: "past", lens: "pastRequirement", term: "imparfait du subjonctif", prefix: "Il fallait " },
-        "subjonctif-plus-que-parfait": { stance: "require", timing: "beforePast", lens: "priorRequirement", shape: "whole", term: "plus-que-parfait du subjonctif", prefix: "Il fallait " }
+        "subjonctif-imparfait": { literary: true, stance: "require", timing: "past", lens: "pastRequirement", term: "imparfait du subjonctif", prefix: "Il fallait " },
+        "subjonctif-plus-que-parfait": { literary: true, stance: "require", timing: "beforePast", lens: "priorRequirement", shape: "whole", term: "plus-que-parfait du subjonctif", prefix: "Il fallait " }
       };
 
       const stanceMarks = {
@@ -8839,24 +9130,36 @@
 
       function renderBubble() {
         const panel = document.querySelector("#bubbleView");
-        const subjects = panel.querySelector("#bubbleSubjects").value.split(",");
+        const subjectSelect = panel.querySelector("#bubbleSubjects");
+        for (const option of subjectSelect.options) {
+          option.textContent = option.value.split(",").map(characterName).join(" + ");
+        }
+        const subjects = subjectSelect.value.split(",");
+        const project = subjectSelect.value === "project";
+        const unspecified = subjectSelect.value === "unknown";
+        const discussed = project || unspecified;
+        for (const input of panel.querySelectorAll("input[name=speaking]")) {
+          input.disabled = discussed && input.value !== "about";
+        }
+        if (discussed) panel.querySelector("input[value=about]").checked = true;
         const relation = panel.querySelector("input[name=speaking]:checked").value;
         const tense = renderBubbleReading(panel);
         const formal = panel.querySelector("#bubbleFormal").value === "1";
         const selfIsSubject = subjects.includes("self");
         const includeSelf = panel.querySelector("#bubbleIncludeSelf").checked;
-        panel.querySelector("#includeSelfControl").hidden = selfIsSubject;
-        for (const option of panel.querySelectorAll("[data-self-subject]")) {
-          option.textContent = option.value.split(",").map(characterName).join(" + ");
-        }
+        const inclusive = subjects.length > 1 && panel.querySelector("#bubbleAudience").value === "inside";
+        panel.querySelector("#audienceControl").hidden = subjects.length === 1 || relation !== "as";
+        panel.querySelector("#includeSelfControl").hidden = selfIsSubject || (inclusive && relation === "as");
         const list = new Intl.ListFormat(state.filters.uiLanguage);
         const objectNames = ids => list.format([
           ...ids.filter(id => id !== "self").map(characterName),
           ...(ids.includes("self") ? [t("selfObject")] : [])
         ]);
         for (const radio of panel.querySelectorAll("input[name=speaking]")) {
+          radio.parentElement.hidden = radio.disabled;
+          if (radio.disabled) continue;
           const label = radio.nextElementSibling;
-          const { speaker, listeners } = conversationRoles(subjects, radio.value, includeSelf);
+          const { speaker, listeners } = conversationRoles(subjects, radio.value, includeSelf, inclusive);
           let key = label.dataset.conversation;
           if (speaker === "self") key = radio.value === "about" ? "selfDiscusses" : "selfSpeaks";
           else if (listeners.length === 1 && listeners[0] === "self") key = "speaksToMe";
@@ -8866,17 +9169,44 @@
             .replace("{listeners}", objectNames(listeners));
         }
         panel.querySelector("#addressKind").hidden = subjects.length > 1 || relation !== "to";
-        panel.querySelector("#bubbleDrawing").replaceChildren(conversationPicture(subjects, conversationRoles(subjects, relation, includeSelf)));
+
         const tenseData = DRILL_DATA.tenses.find(item => item.slug === tense);
         const verb = DRILL_DATA.verbs.find(item => item.slug === panel.querySelector("#bubbleVerb").value);
         const sentence = sentenceOptions(verb)[Number(panel.querySelector("#bubblePhrase").value)];
-        // The neutral avatar supplies no gender. Merge variants when their written forms coincide.
-        const hasMasculineMember = subjects.some(id => cast[id]?.pronoun === "il");
-        const agreements = hasMasculineMember ? [false] : selfIsSubject ? [false, true] : [true];
-        const answers = unique(agreements.map(feminine => {
-          const slug = conversationPerson(subjects.length > 1, feminine, relation, formal);
+        const plural = subjects.length > 1;
+        const voiceSelect = panel.querySelector("#bubbleVoice");
+        const preference = voiceSelect.dataset.preference;
+        voiceSelect.replaceChildren();
+        if (relation === "as") {
+          const literary = bubbleReadings[tense].literary;
+          const voices = plural ? (literary ? ["group", "literaryOn"] : ["casual", "group"]) : ["directVoice"];
+          if (!plural && authorFits(verb, tenseData, sentence)) voices.push("author");
+          if (!plural && teamFits(verb, sentence)) {
+            if (!literary) voices.push("team");
+            voices.push("teamNous");
+          }
+          for (const voice of voices) addOption(voiceSelect, voice, t(voice));
+        } else if (relation === "to" && !plural && !formal && checkInFits(verb, tenseData, sentence)) {
+          addOption(voiceSelect, "", t("familiar"));
+          addOption(voiceSelect, "checkIn", t("checkIn"));
+        }
+        if ([...voiceSelect.options].some(option => option.value === preference)) voiceSelect.value = preference;
+        panel.querySelector("#voiceControl").hidden = voiceSelect.length < 2;
+        const voice = unspecified ? (genericFits(verb, tenseData, sentence) ? "generic" : "unknown") : voiceSelect.value;
+        const register = project ? "project" : relation === "to" && !plural && formal ? "formal" : voice;
+        const pictured = ["team", "teamNous"].includes(voice) ? [...subjects, "team"] : subjects;
+        panel.querySelector("#bubbleDrawing").replaceChildren(conversationPicture(pictured, conversationRoles(subjects, relation, includeSelf, inclusive)));
+        renderRegister(panel.querySelector("#bubbleRegister"), register === "directVoice" ? "" : register);
+        const explain = register && register !== "directVoice";
+        panel.querySelector("#voiceHelp").hidden = !explain;
+        panel.querySelector("#voiceExplanation").textContent = explain ? t(register + "Guide") : "";
+        const verbLabel = panel.querySelector("#bubbleVerbLabel");
+        verbLabel.replaceChildren(icon(verb.slug), t("bubbleVerbLabel"));
+        const answers = unique(groupAgreements(pictured).map(feminine => {
+          const slug = conversationPerson(plural, feminine, relation, formal, voice);
           const index = DRILL_DATA.persons.findIndex(person => person.slug === slug);
-          return inSentenceFrame(answerFor(verb, tenseData, DRILL_DATA.persons[index], index, sentence), bubbleReadings[tense]);
+          const answer = answerFor(verb, tenseData, DRILL_DATA.persons[index], index, sentence);
+          return voice === "checkIn" ? asQuestion(answer) : inSentenceFrame(answer, bubbleReadings[tense]);
         }));
         panel.querySelector("#bubbleSentence").textContent = answers.join("\n");
         panel.querySelector("#selfAgreementNote").hidden = answers.length < 2;
@@ -8893,7 +9223,7 @@
             label.textContent = t("selfLabel");
           } else {
             label.textContent = cast[id].name + " · " + cast[id].pronoun;
-            label.lang = "fr";
+            label.lang = "fr-CA";
           }
           item.append(label);
           gallery.append(item);
@@ -8923,6 +9253,14 @@
         });
 
         fillCast();
+        document.querySelector("#bubbleVoice").addEventListener("change", event => {
+          event.target.dataset.preference = event.target.value;
+        });
+        const subjects = document.querySelector("#bubbleSubjects");
+        for (const group of [...groups, ["project"], ["unknown"]]) {
+          addOption(subjects, group.join(","), group.map(characterName).join(" + "));
+        }
+        subjects.value = "jules,lea";
         fillBubbleReadings();
         const bubbleVerb = document.querySelector("#bubbleVerb");
         for (const verb of DRILL_DATA.verbs) addOption(bubbleVerb, verb.slug, verb.infinitive);
@@ -8931,6 +9269,24 @@
         const office = DRILL_DATA.verbs.find(verb => verb.slug === "aller").sentences.findIndex(sentence => sentence.completion === "au bureau.");
         document.querySelector("#bubblePhrase").value = String(office);
         bubbleVerb.addEventListener("change", fillBubblePhrases);
+        const phrases = document.querySelector("#bubblePhrase");
+        let peopleWording;
+        subjects.addEventListener("change", () => {
+          const project = subjects.value === "project";
+          if (project) {
+            const relation = document.querySelector("input[name=speaking]:checked").value;
+            peopleWording = { verb: bubbleVerb.value, phrase: phrases.value, relation };
+            bubbleVerb.value = "etre";
+          } else if (!peopleWording) return;
+          else bubbleVerb.value = peopleWording.verb;
+          bubbleVerb.disabled = project;
+          fillBubblePhrases();
+          if (!project) {
+            phrases.value = peopleWording.phrase;
+            document.querySelector(`input[name=speaking][value="${peopleWording.relation}"]`).checked = true;
+            peopleWording = null;
+          }
+        });
         document.querySelector("#bubbleTab").addEventListener("click", () => setActiveView("bubble"));
         document.querySelector("#bubbleView").addEventListener("change", renderBubble);
         lesson.tab.addEventListener("click", () => setActiveView("lesson"));
@@ -8956,9 +9312,8 @@
         els.revealButton.addEventListener("click", revealAnswer);
 
         els.resetButton.addEventListener("click", () => {
-          state.stats = { correct: 0, total: 0, streak: 0, bestStreak: 0, promptState: {} };
-          renderStats();
-          saveState();
+          Object.assign(state.stats, { correct: 0, total: 0, streak: 0, bestStreak: 0, promptState: {} });
+          renderPrompt();
           setFeedback("", t("resetTitleText"), t("resetText"));
         });
 
